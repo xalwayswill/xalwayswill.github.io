@@ -12,7 +12,7 @@ MIPI D-PHY可采用8B9B编码进行数据编码，但是很少见到采用该编
 ### skew calibration
 skew calibration对齐的是clock lane与data lane之间的skew，保证采样能够正确，这是物理上面的skew，所以即使对齐之后重新进入LP再返回HS，这个skew也不会偏掉，只有随着温度或者其他因素的变化才可能改变
 ### HS Sync-Sequence
-HS Sync-Sequence 00011101，因为传输的数据包是带有纠错的，所以sync sequence也应该匀速一个bit的错误，同时拉高errsoths，表示sync sequence出错但是依旧识别到
+HS Sync-Sequence 00011101，因为传输的数据包是带有纠错的，所以sync sequence也应该匀速一个bit的错误，同时拉高errsoths，表示sync sequence出错但是依旧识别到。识别过程可以认为是在HS-SETTLE之后将数据流缓存2byte，然后从缓存中并行拉出多个匹配窗口与sequence进行汉明距离的计算(异或逻辑)，来识别
 
 ## C-PHY
 ### 传输编码
