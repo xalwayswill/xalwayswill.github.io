@@ -20,3 +20,7 @@ HS Sync-Sequence 00011101，因为传输的数据包是带有纠错的，所以s
    - C-PHY由3条wire组成一个trio(相当于dphy的lane的概念)，多个trio构成一个link，无专门的时钟通道。每条线各有有三个电平level（0mv(LOW), 100mv(MID), 200mv(HIGH)），三条线能够有多种电平组合，不同信号线之间的电平差异代表不同的传输值，
 C-PHY为了保证能够准确识别电平差异限制三条wire同时不能有相同的电平值，从而三条wire能够形成3x2=6个wire state，对于任一curr_state来说，next_state有5个可能性，这意味着每个symbol（电平变化）可传递的共5个数据(0-4)，也就是传递log2(5)=2.32bits，
 等于是将数据变成五进制编码。C-PHY以16bit为单位进行编码转换，16bit共65536个值，对于十进制需要5bit才能覆盖（10^5=100000），而采用五进制则最少需要7bit才能覆盖（5^7=78125），因此C-PHY通过将16bit的二进制编码转换为7symbol的五进制编码，传输效率提高16/7=2.28倍（带宽计算值）
+
+
+### DSI
+1. DSI command mode的话，TE可以使用单独的TE信号或者特定的TE trigger，TE信号需要额外的信号线，而TE trigger的话就是需要总线控制权一直保持给到peripheral侧，host无法发送命令
