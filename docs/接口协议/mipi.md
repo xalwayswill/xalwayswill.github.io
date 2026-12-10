@@ -23,4 +23,4 @@ C-PHY为了保证能够准确识别电平差异限制三条wire同时不能有�
 
 
 ### DSI
-1. DSI command mode的话，TE可以使用单独的TE信号或者特定的TE trigger，TE信号需要额外的信号线，而TE trigger的话就是需要总线控制权一直保持给到peripheral侧，host无法发送命令
+1. DSI command mode的话，TE可以使用单独的TE信号或者特定的TE trigger，TE信号需要额外的信号线，但是灵活，控制简单，实时性高，而TE trigger的话就是需要总线控制权一直保持给到peripheral侧，host无法发送命令
